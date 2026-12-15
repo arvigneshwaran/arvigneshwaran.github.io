@@ -293,13 +293,6 @@
     cio.observe(b);
   });
 
-  // skills marquee strip
-  const allSkills = D.skills.flatMap(g => g.items);
-  const mq = document.createElement("div"); mq.className = "marquee"; mq.setAttribute("aria-hidden", "true");
-  const row = allSkills.map(s => `<span>${esc(s)}</span><i>✦</i>`).join("");
-  mq.innerHTML = `<div class="marquee-track">${row}${row}</div>`;
-  $("#about").before(mq);
-
   if (fine && !reduce) {
     // cursor glow
     const glow = document.createElement("div"); glow.className = "cursor-glow"; document.body.appendChild(glow);
