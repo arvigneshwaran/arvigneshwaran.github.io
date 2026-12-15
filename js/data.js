@@ -1,0 +1,149 @@
+/* ============================================================
+   PORTFOLIO DATA — edit only this file to update the website.
+   To reuse for a friend: replace these values + assets/img/.
+   Leave a link as "" to hide its button.
+   ============================================================ */
+window.PORTFOLIO = {
+  profile: {
+    name: "A R Vigneshwaran",
+    shortName: "Vignesh",
+    role: "Cybersecurity & Software Engineer",
+    headline: ["Securing the", "digital", "world."],
+    intro: "B.E. Cyber Security student building practical AI + cybersecurity systems — from vulnerability assessment to runtime security for AI agents.",
+    badge: "open to opportunities",
+    photo: "assets/img/vignesh.webp",
+    email: "a.r.vigneshwaran359@gmail.com",
+    github: "https://github.com/arvigneshwaran",
+    linkedin: "",          // add your LinkedIn URL to show the button
+    resume: "assets/A_R_Vigneshwaran_Resume.pdf",
+    stats: [
+      { value: "B.E.", label: "Cyber Security · 4th year" },
+      { value: "1", label: "Security internship" },
+      { value: "2", label: "Certifications" }
+    ],
+    floatingChips: ["Web App Security", "ethical_hacking", "AI + Security"]
+  },
+
+  about: {
+    text: "I'm a B.E. Cyber Security student with hands-on experience in web application security, vulnerability assessment, ethical hacking and AI-enabled security solutions. I'm interested in building practical AI + cybersecurity systems and pursuing roles in cybersecurity, penetration testing and security engineering.",
+    education: [
+      { title: "B.E. Cyber Security", place: "SRM Madurai College of Engineering & Technology, Tamil Nadu", meta: "Expected 2027 · 4th year" }
+    ],
+    interests: ["Security Engineering", "Ethical Hacking & Penetration Testing", "AI + Cybersecurity"]
+  },
+
+  skills: [
+    { group: "Cybersecurity", items: ["OWASP ZAP", "Burp Suite", "Nmap", "Wireshark", "Docker", "Web Security", "Vulnerability Assessment"] },
+    { group: "Programming", items: ["Python", "Java"] },
+    { group: "Web", items: ["HTML", "CSS", "React", "Node.js", "Firebase"] },
+    { group: "App", items: ["Flutter", "Android Studio", "Xcode"] },
+    { group: "AI / ML", items: ["Machine Learning", "TensorFlow / PyTorch"] },
+    { group: "Tools", items: ["Git", "GitHub", "VS Code"] }
+  ],
+
+  projectsIntro: {
+    title: "Selected Projects",
+    text: "Building secure, intelligent, and user-focused digital solutions across cybersecurity, artificial intelligence, and software engineering."
+  },
+
+  /* cover.kind: "illustration" (original SVG art) or "screenshot" (real image) */
+  projects: [
+    {
+      id: "sentinelmas",
+      featured: true,
+      title: "SentinelMAS",
+      fullTitle: "SentinelMAS – Detecting and Containing Cascading Prompt-Injection Attacks in Multi-Agent LLM Systems",
+      category: "AI Security · Research · Desktop Application",
+      status: "Working Prototype",
+      summary: "A multi-signal runtime security framework that detects and contains cascading prompt-injection attacks in multi-agent AI systems.",
+      description: "Co-developed a multi-signal runtime security framework designed to detect and contain cascading prompt-injection attacks in multi-agent AI systems. The framework monitors inter-agent communication, calculates weighted risk scores, and blocks suspicious messages before they propagate through the pipeline.",
+      featuresLabel: "Key Features",
+      features: ["Multi-agent runtime security monitoring", "Four-signal threat detection engine", "Lexical analysis and semantic drift detection", "Agent role and tool authorization validation", "Interactive attack simulation", "Real-time risk visualization", "CSV and JSON result export"],
+      stackLabel: "Tech Stack",
+      stack: ["Python", "Scikit-learn", "Electron", "JavaScript", "HTML", "CSS", "LLM APIs"],
+      cover: { kind: "illustration", art: "pipeline" },
+      gallery: [],
+      github: "",
+      demo: ""
+    },
+    {
+      id: "agentguard",
+      title: "AgentGuard",
+      fullTitle: "AgentGuard – A Multi-Layer Zero-Trust Runtime Security Framework for Agentic AI Systems",
+      category: "Agentic AI · Zero-Trust Security",
+      status: "Research & Development",
+      summary: "A proposed multi-layer, zero-trust security framework that protects autonomous AI agents at runtime.",
+      description: "A proposed multi-layer security framework designed to protect autonomous AI agents against prompt injection, unauthorized tool usage, malicious instructions, and runtime security threats through continuous verification and policy enforcement.",
+      featuresLabel: "Designed Features",
+      features: ["Zero-trust agent identity verification", "Tool-call validation", "Runtime behavior monitoring", "LLM-based threat analysis", "Automated incident response using SOAR principles", "Security audit logging"],
+      stackLabel: "Planned Tech Stack",
+      stack: ["Python", "Electron", "JavaScript", "LLM", "SOAR", "Zero-Trust Architecture"],
+      cover: { kind: "illustration", art: "shield" },
+      gallery: [],
+      github: "",
+      demo: ""
+    },
+    {
+      id: "web-vapt",
+      title: "Web Application Vulnerability Assessment",
+      fullTitle: "Web Application Vulnerability Assessment and Security Analysis",
+      category: "Cybersecurity · VAPT · Internship",
+      status: "Completed",
+      org: "We Touch Technologies, Madurai",
+      duration: "June 2026 – July 2026",
+      summary: "A controlled web application security assessment with OWASP ZAP and OWASP Juice Shop in a Docker lab.",
+      description: "Conducted a controlled web application security assessment using OWASP ZAP and OWASP Juice Shop in a Docker-based laboratory environment. Performed vulnerability scanning, analyzed security risks, and documented findings and recommended mitigations.",
+      featuresLabel: "Key Features",
+      features: ["Automated vulnerability scanning", "Passive and active security testing", "Web application security analysis", "Vulnerability identification", "Risk assessment and reporting", "Security remediation recommendations"],
+      stackLabel: "Tech Stack",
+      stack: ["OWASP ZAP", "Docker", "OWASP Juice Shop", "OWASP Top 10"],
+      cover: { kind: "screenshot", src: "assets/img/zap-alerts.webp", alt: "OWASP ZAP alerts panel after scanning OWASP Juice Shop" },
+      gallery: [
+        { src: "assets/img/zap-spider-scan.webp", caption: "Spider scan in OWASP ZAP" },
+        { src: "assets/img/zap-active-scan.webp", caption: "Active scan in OWASP ZAP" },
+        { src: "assets/img/juice-shop-home.webp", caption: "OWASP Juice Shop running locally in Docker" }
+      ],
+      github: "",
+      demo: ""
+    },
+    {
+      id: "habit-planner",
+      title: "Habit Planner",
+      fullTitle: "Habit Planner — Looper Zone",
+      category: "Mobile App Development · Productivity",
+      status: "Working Prototype",
+      brand: "Looper Zone",
+      summary: "A Flutter productivity app to organize daily habits, schedule activities and track progress.",
+      description: "Developed a Flutter-based productivity application designed to help users organize daily habits, schedule activities, track task completion, and monitor personal progress through a clean mobile interface.",
+      featuresLabel: "Key Features",
+      features: ["Daily habit management", "Date and time-based scheduling", "Task completion tracking", "Progress visualization", "Habit creation and management", "User-friendly mobile dashboard"],
+      stackLabel: "Tech Stack",
+      stack: ["Flutter", "Dart", "Android"],
+      cover: { kind: "illustration", art: "phones" },
+      gallery: [],
+      github: "",
+      demo: ""
+    }
+  ],
+
+  moreProjects: [
+    { title: "Smart Traffic Signal Management System for Ambulance Route Clearance", text: "A smart traffic concept to prioritize ambulance movement and enable faster route clearance.", stack: [] },
+    { title: "Canteen Menu & Billing System", text: "Digital canteen system with menu categories, item availability, pricing, cart and Firebase-backed data.", stack: ["React", "Firebase"] }
+  ],
+
+  experience: [
+    {
+      role: "Cybersecurity Intern",
+      org: "We Touch Technologies",
+      period: "08 Jun 2026 – 08 Jul 2026",
+      points: [
+        "Performed web application vulnerability assessment using OWASP ZAP, Docker, and OWASP Juice Shop.",
+        "Identified and analyzed common web security vulnerabilities and documented security findings.",
+        "Internship project: Web Application Vulnerability Assessment and Security Analysis."
+      ]
+    }
+  ],
+
+  certifications: ["Internet of Things — SRMIST", "Python for Data Science — SRMIST"],
+  activities: ["Class Representative", "Technical Event Participation", "NCC"]
+};
