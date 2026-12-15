@@ -71,8 +71,8 @@
   $("[data-bind=greeting]").innerHTML = `Hi, I'm <strong>${esc(P.name)}</strong> — ${esc(P.role)}. ${esc(P.intro)}`;
   const [h1a, h1b, h1c] = P.headline;
   $("#heroTitle").innerHTML = `${esc(h1a)} <em>${esc(h1b)}</em> ${esc(h1c)}`;
-  const resume = $("#resumeBtn"); if (P.resume) { resume.href = P.resume; resume.setAttribute("download", "A_R_Vigneshwaran_Resume.pdf"); } else resume.remove();
-  if (P.resume) { const m = document.createElement("a"); m.href = P.resume; m.className = "menu-resume"; m.setAttribute("download", "A_R_Vigneshwaran_Resume.pdf"); m.textContent = "Download Resume"; $("#navLinks").appendChild(m); }
+  const resume = $("#resumeBtn"); if (P.resume) { resume.href = P.resume; resume.setAttribute("download", "A_R_Vigneshwaran_Resume.pdf"); resume.dataset.download = "A_R_Vigneshwaran_Resume.pdf"; } else resume.remove();
+  if (P.resume) { const m = document.createElement("a"); m.href = P.resume; m.className = "menu-resume"; m.setAttribute("download", "A_R_Vigneshwaran_Resume.pdf"); m.dataset.download = "A_R_Vigneshwaran_Resume.pdf"; m.textContent = "Download Resume"; $("#navLinks").appendChild(m); }
   const photo = $("#heroPhoto"); photo.src = P.photo; photo.alt = `3D cartoon portrait of ${P.name}`;
   $("#stats").innerHTML = P.stats.map(s => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
   const icons = [
@@ -117,7 +117,7 @@
   }
   if (P.github) links.push(`<a class="btn btn-outline" href="${esc(P.github)}" target="_blank" rel="noopener">GitHub</a>`);
   if (P.linkedin) links.push(`<a class="btn btn-outline" href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
-  if (P.resume) links.push(`<a class="btn btn-outline" href="${esc(P.resume)}" download="A_R_Vigneshwaran_Resume.pdf">Download Resume</a>`);
+  if (P.resume) links.push(`<a class="btn btn-outline" href="${esc(P.resume)}" download="A_R_Vigneshwaran_Resume.pdf" data-download="A_R_Vigneshwaran_Resume.pdf">Download Resume</a>`);
   $("#contactLinks").innerHTML = links.join("");
   $("#footerText").textContent = `© ${new Date().getFullYear()} ${P.name}`;
 
@@ -129,6 +129,21 @@
     if (navigator.clipboard?.writeText) navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t, done)); else fallbackCopy(t, done);
   };
   const fallbackCopy = (t, done) => { const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); done(); } catch (e) { showToast(t); } a.remove(); };
+
+
+  /* ---------- reliable download / open ---------- */
+  const openUrl = url => { const w = window.open(url, "_blank"); if (w) { try { w.opener = null; } catch (e) {} } else location.href = url; };
+  const downloadFile = async (url, name) => {
+    showToast("Downloading resume…");
+    try {
+      const r = await fetch(url, { cache: "no-store" }); if (!r.ok) throw new Error(r.status);
+      const blob = await r.blob(); const u = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = u; a.download = name; a.rel = "noopener";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 8000);
+      showToast("Resume downloaded ✓");
+    } catch (e) { showToast("Opening resume…"); openUrl(url); }
+  };
 
   /* ---------- modal ---------- */
   const modal = $("#modal"); let lastFocus = null;
@@ -157,7 +172,7 @@
     $("#modalBody").innerHTML = `${c.image ? `<div class="cert-view"><img src="${esc(c.image)}" alt="Certificate: ${esc(c.title)}"></div>` : ""}
       <div class="m-body"><div class="meta"><span class="cat">${esc(c.issuer)}</span>${c.date ? `<span class="status">${esc(c.date)}</span>` : ""}</div>
       <h3 id="modalTitle">${esc(c.title)}</h3>
-      ${c.pdf ? `<div class="m-links"><a class="btn btn-light btn-sm" href="${esc(c.pdf)}" target="_blank" rel="noopener">Open PDF</a></div>` : ""}</div>`;
+      ${c.pdf ? `<div class="m-links"><a class="btn btn-light btn-sm" href="${esc(c.pdf)}" target="_blank" rel="noopener" data-openurl>Open PDF</a></div>` : ""}</div>`;
     lastFocus = document.activeElement; modal.hidden = false; document.body.style.overflow = "hidden";
     $(".modal-panel").scrollTop = 0; $(".modal-close").focus();
   };
@@ -166,6 +181,8 @@
     const o = e.target.closest("[data-open]"); if (o) return openModal(o.dataset.open);
     const ct = e.target.closest("[data-cert]"); if (ct) return openCert(+ct.dataset.cert);
     const cp = e.target.closest("[data-copy]"); if (cp) { copyText(cp.dataset.copy); }
+    const dl = e.target.closest("[data-download]"); if (dl) { e.preventDefault(); downloadFile(dl.getAttribute("href"), dl.dataset.download); return; }
+    const op = e.target.closest("[data-openurl]"); if (op) { e.preventDefault(); openUrl(op.getAttribute("href")); return; }
     if (e.target.closest("[data-close]")) closeModal();
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
@@ -220,5 +237,110 @@
       });
     });
     hero.addEventListener("mouseleave", () => { wrap.style.transform = ""; blob.style.transform = ""; chips.forEach(c => c.style.transform = ""); });
+  }
+
+  /* ================= INTERACTIVE LAYER ================= */
+  const fine = matchMedia("(pointer: fine)").matches;
+
+  // split section headings into words for staggered reveal
+  document.querySelectorAll(".h2").forEach(h => {
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(w => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+          const s = document.createElement("span"); s.className = "w"; s.innerHTML = `<span>${esc(w)}</span>`; frag.appendChild(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
+    });
+    walk(h);
+    h.querySelectorAll(".w > span").forEach((s, i) => s.style.transitionDelay = `${i * 70}ms`);
+    h.classList.add("split");
+  });
+  const hio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("words-in"); hio.unobserve(en.target); } }), { threshold: .3 });
+  document.querySelectorAll(".h2.split").forEach(h => hio.observe(h));
+
+  // hero intro animation
+  requestAnimationFrame(() => document.body.classList.add("loaded"));
+
+  // rotating role text under the badge
+  const roles = ["Security Analyst", "VAPT Enthusiast", "AI Security Builder", "Software Engineer"];
+  const typer = document.createElement("div"); typer.className = "typer reveal"; typer.innerHTML = `<span class="typer-pre">I work as a</span> <span class="typer-txt"></span><span class="caret"></span>`;
+  $("#heroTitle").after(typer);
+  const tt2 = typer.querySelector(".typer-txt");
+  if (reduce) tt2.textContent = roles[0]; else {
+    let ri = 0, ci = 0, del = false;
+    const tick = () => {
+      const w = roles[ri]; tt2.textContent = w.slice(0, ci);
+      if (!del && ci < w.length) ci++; else if (del && ci > 0) ci--; else if (!del) { del = true; return setTimeout(tick, 1600); } else { del = false; ri = (ri + 1) % roles.length; }
+      setTimeout(tick, del ? 40 : 80);
+    };
+    tick();
+  }
+  io.observe(typer);
+
+  // animated counters
+  document.querySelectorAll(".stat b").forEach(b => {
+    const n = parseInt(b.textContent, 10); if (isNaN(n) || reduce) return;
+    b.textContent = "0";
+    const cio = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return; cio.disconnect();
+      const t0 = performance.now(); const step = t => { const p = Math.min((t - t0) / 1200, 1); b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }));
+    cio.observe(b);
+  });
+
+  // skills marquee strip
+  const allSkills = D.skills.flatMap(g => g.items);
+  const mq = document.createElement("div"); mq.className = "marquee"; mq.setAttribute("aria-hidden", "true");
+  const row = allSkills.map(s => `<span>${esc(s)}</span><i>✦</i>`).join("");
+  mq.innerHTML = `<div class="marquee-track">${row}${row}</div>`;
+  $("#about").before(mq);
+
+  if (fine && !reduce) {
+    // cursor glow
+    const glow = document.createElement("div"); glow.className = "cursor-glow"; document.body.appendChild(glow);
+    let gx = innerWidth / 2, gy = innerHeight / 2, cx = gx, cy = gy;
+    addEventListener("mousemove", e => { gx = e.clientX; gy = e.clientY; glow.classList.add("on"); }, { passive: true });
+    document.addEventListener("mouseleave", () => glow.classList.remove("on"));
+    const loop = () => { cx += (gx - cx) * .14; cy += (gy - cy) * .14; glow.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); }; loop();
+    document.addEventListener("mouseover", e => glow.classList.toggle("big", !!e.target.closest("a, button, .project, .skill-card")));
+
+    // 3D tilt + spotlight on cards
+    const tiltSel = ".project, .skill-card, .more-item, .exp, .edu, .plain-list li";
+    document.addEventListener("mousemove", e => {
+      const c = e.target.closest(tiltSel); if (!c || !c.classList.contains("in") && c.classList.contains("reveal")) return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      const k = c.classList.contains("project") ? 5 : 7;
+      c.style.transform = `perspective(900px) rotateX(${(.5 - y) * k}deg) rotateY(${(x - .5) * k}deg) translateY(-6px)`;
+      c.style.setProperty("--mx", `${x * 100}%`); c.style.setProperty("--my", `${y * 100}%`);
+      c.classList.add("lit");
+    }, { passive: true });
+    document.addEventListener("mouseout", e => {
+      const c = e.target.closest(tiltSel); if (!c || c.contains(e.relatedTarget)) return;
+      c.style.transform = ""; c.classList.remove("lit");
+    });
+
+    // magnetic buttons
+    document.querySelectorAll(".btn, .theme-btn, .cert-btn").forEach(b => {
+      b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+      b.addEventListener("mouseleave", () => b.style.transform = "");
+    });
+  }
+
+  // tap ripple on buttons (all devices)
+  document.addEventListener("pointerdown", e => {
+    const b = e.target.closest(".btn, .cert-btn"); if (!b || reduce) return;
+    const r = b.getBoundingClientRect(), s = document.createElement("span"); s.className = "ripple";
+    s.style.left = `${e.clientX - r.left}px`; s.style.top = `${e.clientY - r.top}px`; b.appendChild(s); setTimeout(() => s.remove(), 650);
+  });
+
+  // section parallax for eyebrows/headings (desktop)
+  if (fine && !reduce) {
+    const heads = [...document.querySelectorAll(".section .h2")];
+    addEventListener("scroll", () => heads.forEach(h => { const r = h.getBoundingClientRect(); const d = (r.top - innerHeight / 2) / innerHeight; h.style.translate = `0 ${d * -18}px`; }), { passive: true });
   }
 })();
