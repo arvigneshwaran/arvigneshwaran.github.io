@@ -9,7 +9,7 @@ window.PORTFOLIO = {
     shortName: "Vignesh",
     role: "Cybersecurity & Software Engineer",
     headline: ["Securing the", "digital", "world."],
-    intro: "B.E. Cyber Security student building practical AI + cybersecurity systems — from vulnerability assessment to runtime security for AI agents.",
+    intro: "B.E. Cyber Security student building practical AI + cybersecurity systems — from web application security testing to runtime protection for AI agents.",
     badge: "open to opportunities",
     photo: "assets/img/vignesh.webp",
     email: "a.r.vigneshwaran359@gmail.com",
@@ -19,7 +19,7 @@ window.PORTFOLIO = {
     stats: [
       { value: "B.E.", label: "Cyber Security · 4th year" },
       { value: "1", label: "Security internship" },
-      { value: "2", label: "Certifications" }
+      { value: "5", label: "Certifications" }
     ],
     floatingChips: ["Web App Security", "ethical_hacking", "AI + Security"]
   },
@@ -49,25 +49,8 @@ window.PORTFOLIO = {
   /* cover.kind: "illustration" (original SVG art) or "screenshot" (real image) */
   projects: [
     {
-      id: "sentinelmas",
-      featured: true,
-      title: "SentinelMAS",
-      fullTitle: "SentinelMAS – Detecting and Containing Cascading Prompt-Injection Attacks in Multi-Agent LLM Systems",
-      category: "AI Security · Research · Desktop Application",
-      status: "Working Prototype",
-      summary: "A multi-signal runtime security framework that detects and contains cascading prompt-injection attacks in multi-agent AI systems.",
-      description: "Co-developed a multi-signal runtime security framework designed to detect and contain cascading prompt-injection attacks in multi-agent AI systems. The framework monitors inter-agent communication, calculates weighted risk scores, and blocks suspicious messages before they propagate through the pipeline.",
-      featuresLabel: "Key Features",
-      features: ["Multi-agent runtime security monitoring", "Four-signal threat detection engine", "Lexical analysis and semantic drift detection", "Agent role and tool authorization validation", "Interactive attack simulation", "Real-time risk visualization", "CSV and JSON result export"],
-      stackLabel: "Tech Stack",
-      stack: ["Python", "Scikit-learn", "Electron", "JavaScript", "HTML", "CSS", "LLM APIs"],
-      cover: { kind: "illustration", art: "pipeline" },
-      gallery: [],
-      github: "",
-      demo: ""
-    },
-    {
       id: "agentguard",
+      featured: true,
       title: "AgentGuard",
       fullTitle: "AgentGuard – A Multi-Layer Zero-Trust Runtime Security Framework for Agentic AI Systems",
       category: "Agentic AI · Zero-Trust Security",
@@ -144,6 +127,13 @@ window.PORTFOLIO = {
     }
   ],
 
-  certifications: ["Internet of Things — SRMIST", "Python for Data Science — SRMIST"],
+  /* image + pdf are optional: when present, the card gets a "View" button */
+  certifications: [
+    { title: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", date: "Sep 2026", image: "assets/certs/cisco-intro-cybersecurity.webp", pdf: "assets/certs/cisco-intro-cybersecurity.pdf" },
+    { title: "Continuous Integration and Delivery — DevOps", issuer: "Infosys", date: "Oct 2026", image: "assets/certs/infosys-devops-cicd.webp", pdf: "assets/certs/infosys-devops-cicd.pdf" },
+    { title: "Introduction to Agile Methodology", issuer: "Infosys", date: "Oct 2026", image: "assets/certs/infosys-agile.webp", pdf: "assets/certs/infosys-agile.pdf" },
+    { title: "Internet of Things", issuer: "SRMIST", date: "", image: "", pdf: "" },
+    { title: "Python for Data Science", issuer: "SRMIST", date: "", image: "", pdf: "" }
+  ],
   activities: ["Class Representative", "Technical Event Participation", "NCC"]
 };

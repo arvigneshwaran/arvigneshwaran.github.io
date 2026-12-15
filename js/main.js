@@ -71,7 +71,8 @@
   $("[data-bind=greeting]").innerHTML = `Hi, I'm <strong>${esc(P.name)}</strong> — ${esc(P.role)}. ${esc(P.intro)}`;
   const [h1a, h1b, h1c] = P.headline;
   $("#heroTitle").innerHTML = `${esc(h1a)} <em>${esc(h1b)}</em> ${esc(h1c)}`;
-  const resume = $("#resumeBtn"); if (P.resume) resume.href = P.resume; else resume.remove();
+  const resume = $("#resumeBtn"); if (P.resume) { resume.href = P.resume; resume.setAttribute("download", "A_R_Vigneshwaran_Resume.pdf"); } else resume.remove();
+  if (P.resume) { const m = document.createElement("a"); m.href = P.resume; m.className = "menu-resume"; m.setAttribute("download", "A_R_Vigneshwaran_Resume.pdf"); m.textContent = "Download Resume"; $("#navLinks").appendChild(m); }
   const photo = $("#heroPhoto"); photo.src = P.photo; photo.alt = `3D cartoon portrait of ${P.name}`;
   $("#stats").innerHTML = P.stats.map(s => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
   const icons = [
@@ -103,16 +104,31 @@
   } else $("#moreWrap").remove();
 
   $("#experienceList").innerHTML = D.experience.map(x => `<div class="exp reveal from-left"><div class="exp-head"><b>${esc(x.role)}</b><span>${esc(x.period)}</span></div><div class="org">${esc(x.org)}</div><ul>${x.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("");
-  $("#certs").innerHTML = D.certifications.map(c => `<li>${esc(c)}</li>`).join("");
+  $("#certs").innerHTML = D.certifications.map((c, i) => typeof c === "string" ? `<li>${esc(c)}</li>` :
+    `<li class="cert"><div><b>${esc(c.title)}</b><span>${esc([c.issuer, c.date].filter(Boolean).join(" · "))}</span></div>${c.image || c.pdf ? `<button class="cert-btn" data-cert="${i}" aria-label="View certificate: ${esc(c.title)}">View</button>` : ""}</li>`).join("");
   $("#activities").innerHTML = D.activities.map(a => `<span class="pill">${esc(a)}</span>`).join("");
 
   const links = [];
-  if (P.email) links.push(`<a class="btn btn-dark" href="mailto:${esc(P.email)}">Email me</a>`);
+  if (P.email) {
+    const subj = encodeURIComponent("Opportunity for A R Vigneshwaran");
+    links.push(`<a class="btn btn-dark" href="mailto:${esc(P.email)}?subject=${subj}">Email me</a>`);
+    links.push(`<a class="btn btn-outline" href="https://mail.google.com/mail/?view=cm&fs=1&to=${esc(P.email)}&su=${subj}" target="_blank" rel="noopener">Open in Gmail</a>`);
+    links.push(`<button class="btn btn-outline" data-copy="${esc(P.email)}">Copy email</button>`);
+  }
   if (P.github) links.push(`<a class="btn btn-outline" href="${esc(P.github)}" target="_blank" rel="noopener">GitHub</a>`);
   if (P.linkedin) links.push(`<a class="btn btn-outline" href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
-  if (P.resume) links.push(`<a class="btn btn-outline" href="${esc(P.resume)}" download>Resume</a>`);
+  if (P.resume) links.push(`<a class="btn btn-outline" href="${esc(P.resume)}" download="A_R_Vigneshwaran_Resume.pdf">Download Resume</a>`);
   $("#contactLinks").innerHTML = links.join("");
   $("#footerText").textContent = `© ${new Date().getFullYear()} ${P.name}`;
+
+  /* ---------- toast + copy ---------- */
+  const toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role", "status"); document.body.appendChild(toast);
+  let tt; const showToast = m => { toast.textContent = m; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("show"), 2600); };
+  const copyText = t => {
+    const done = () => showToast(`Copied: ${t}`);
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t, done)); else fallbackCopy(t, done);
+  };
+  const fallbackCopy = (t, done) => { const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); done(); } catch (e) { showToast(t); } a.remove(); };
 
   /* ---------- modal ---------- */
   const modal = $("#modal"); let lastFocus = null;
@@ -136,9 +152,20 @@
     lastFocus = document.activeElement; modal.hidden = false; document.body.style.overflow = "hidden";
     $(".modal-panel").scrollTop = 0; $(".modal-close").focus();
   };
+  const openCert = i => {
+    const c = D.certifications[i]; if (!c) return;
+    $("#modalBody").innerHTML = `${c.image ? `<div class="cert-view"><img src="${esc(c.image)}" alt="Certificate: ${esc(c.title)}"></div>` : ""}
+      <div class="m-body"><div class="meta"><span class="cat">${esc(c.issuer)}</span>${c.date ? `<span class="status">${esc(c.date)}</span>` : ""}</div>
+      <h3 id="modalTitle">${esc(c.title)}</h3>
+      ${c.pdf ? `<div class="m-links"><a class="btn btn-light btn-sm" href="${esc(c.pdf)}" target="_blank" rel="noopener">Open PDF</a></div>` : ""}</div>`;
+    lastFocus = document.activeElement; modal.hidden = false; document.body.style.overflow = "hidden";
+    $(".modal-panel").scrollTop = 0; $(".modal-close").focus();
+  };
   const closeModal = () => { modal.hidden = true; document.body.style.overflow = ""; lastFocus?.focus(); };
   document.addEventListener("click", e => {
     const o = e.target.closest("[data-open]"); if (o) return openModal(o.dataset.open);
+    const ct = e.target.closest("[data-cert]"); if (ct) return openCert(+ct.dataset.cert);
+    const cp = e.target.closest("[data-copy]"); if (cp) { copyText(cp.dataset.copy); }
     if (e.target.closest("[data-close]")) closeModal();
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
