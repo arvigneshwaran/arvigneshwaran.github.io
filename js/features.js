@@ -79,7 +79,12 @@
         if (!r.ok || j.success === "false" || j.success === false) throw new Error(j.message || r.status);
         form.reset(); status.textContent = "Thanks! Your message was sent — I'll reply soon."; status.className = "form-status ok"; PF.toast("Message sent ✓");
       } catch (err) {
-        status.innerHTML = `Couldn't send right now. <a href="mailto:${esc(P.email)}?subject=${encodeURIComponent("Portfolio message from " + data.name)}&body=${encodeURIComponent(data.message)}">Send by email instead</a>.`;
+        const why = String(err && err.message || err || "");
+        console.warn("Contact form:", why);
+        const mail = `<a href="mailto:${esc(P.email)}?subject=${encodeURIComponent("Portfolio message from " + data.name)}&body=${encodeURIComponent(data.message)}">send it by email</a>`;
+        status.innerHTML = /activat/i.test(why)
+          ? `This form is waiting for its one-time activation, so the message wasn't delivered yet. Please ${mail} for now.`
+          : `Couldn't send right now. Please ${mail} instead.<br><small>Reason: ${esc(/failed to fetch|networkerror|load failed/i.test(why) ? "the mail service could not be reached (network or ad blocker)" : why)}</small>`;
         status.className = "form-status err";
       } finally { btn.disabled = false; btn.textContent = "Send message"; }
     });
