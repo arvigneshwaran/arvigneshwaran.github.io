@@ -59,7 +59,7 @@
     }, { threshold: .5 }).observe(term);
   }
 
-  /* ===================== 2. CONTACT FORM (Web3Forms) ===================== */
+  /* ===================== 2. CONTACT FORM (FormSubmit, or Web3Forms when a key is set) ===================== */
   const form = $("#contactForm");
   if (form) {
     const status = $("#formStatus"), btn = form.querySelector("button[type=submit]");
@@ -78,18 +78,20 @@
       const data = { name: form.name.value.trim(), email: form.email.value.trim(), message: form.message.value.trim() };
       if (!data.name || !/^\S+@\S+\.\S+$/.test(data.email) || data.message.length < 5) return say("Please fill in your name, a valid email and a short message.", "err");
       const l = links(data);
-      if (!I.web3formsKey) {
+      if (!I.web3formsKey && !I.contactFormEmail) {
         location.href = l.mail;
         return say(`Your message is ready to send in ${alt(l)}.`, "ok");
       }
       btn.disabled = true; btn.textContent = "Sending…"; say("", "");
       try {
-        const r = await fetch("https://api.web3forms.com/submit", {
+        const w3 = !!I.web3formsKey, subject = `Portfolio message from ${data.name}`;
+        const r = await fetch(w3 ? "https://api.web3forms.com/submit" : `https://formsubmit.co/ajax/${encodeURIComponent(I.contactFormEmail)}`, {
           method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ access_key: I.web3formsKey, ...data, subject: `Portfolio message from ${data.name}`, from_name: "Portfolio website" })
+          body: JSON.stringify(w3 ? { access_key: I.web3formsKey, ...data, subject, from_name: "Portfolio website" }
+            : { ...data, _subject: subject, _template: "table", _captcha: "false", _replyto: data.email })
         });
         const j = await r.json().catch(() => ({}));
-        if (!r.ok || !j.success) throw new Error(j.message || j.body?.message || j.error || `error ${r.status}`);
+        if (!r.ok || String(j.success) !== "true") throw new Error(j.message || j.body?.message || j.error || `error ${r.status}`);
         form.reset(); say("Thanks! Your message was sent — I'll reply soon.", "ok"); PF.toast("Message sent ✓");
       } catch (err) {
         const why = String(err && err.message || err || "");

@@ -139,9 +139,11 @@ window.PORTFOLIO = {
 
   /* ============ LIVE FEATURES (leave "" to switch one off) ============ */
   integrations: {
-    // Contact form (Web3Forms, free): paste your access key here and messages
-    // arrive in the inbox you signed up with. The key is meant to be public.
-    // While it is "", the form opens the visitor's email app with the message filled in.
+    // Contact form: messages arrive in this inbox (FormSubmit, free, already activated).
+    // Changing this address, or using the site on another domain, needs a new activation email click.
+    contactFormEmail: "a.r.vigneshwaran359@gmail.com",
+
+    // Optional backup service: paste a Web3Forms access key to use it instead of FormSubmit.
     web3formsKey: "",
 
     // GitHub: public repos with this topic appear under "From GitHub".
