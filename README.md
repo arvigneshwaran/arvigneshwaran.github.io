@@ -17,6 +17,7 @@ All content lives in **`js/data.js`**. Edit that one file and the site updates b
 - Show a GitHub / Live Demo button on a project: put the link in `github: ""` or `demo: ""`.
 - Add LinkedIn: put your link in `linkedin: ""` under `profile`.
 - Replace the resume: upload a new PDF to `assets/` with the same name, `A_R_Vigneshwaran_Resume.pdf`.
+- Contact form: put your Web3Forms access key in `web3formsKey: ""` under `integrations`.
 - New pictures: upload them to `assets/img/` and point `src` to them.
 
 ## Files

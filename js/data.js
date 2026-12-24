@@ -139,9 +139,10 @@ window.PORTFOLIO = {
 
   /* ============ LIVE FEATURES (leave "" to switch one off) ============ */
   integrations: {
-    // Contact form: messages arrive in this inbox (FormSubmit, free).
-    // The FIRST message sends you an "Activate" email — click it once.
-    contactFormEmail: "a.r.vigneshwaran359@gmail.com",
+    // Contact form (Web3Forms, free): paste your access key here and messages
+    // arrive in the inbox you signed up with. The key is meant to be public.
+    // While it is "", the form opens the visitor's email app with the message filled in.
+    web3formsKey: "",
 
     // GitHub: public repos with this topic appear under "From GitHub".
     githubUser: "arvigneshwaran",

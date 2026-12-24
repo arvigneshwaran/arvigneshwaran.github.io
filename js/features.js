@@ -59,33 +59,41 @@
     }, { threshold: .5 }).observe(term);
   }
 
-  /* ===================== 2. CONTACT FORM ===================== */
+  /* ===================== 2. CONTACT FORM (Web3Forms) ===================== */
   const form = $("#contactForm");
   if (form) {
-    if (!I.contactFormEmail) form.closest(".form-card")?.remove();
+    const status = $("#formStatus"), btn = form.querySelector("button[type=submit]");
+    const say = (html, cls) => { status.innerHTML = html; status.className = "form-status " + cls; };
+    const links = d => {
+      const su = encodeURIComponent("Portfolio message from " + d.name), body = encodeURIComponent(`${d.message}\n\n— ${d.name} (${d.email})`);
+      return {
+        mail: `mailto:${P.email}?subject=${su}&body=${body}`,
+        gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(P.email)}&su=${su}&body=${body}`
+      };
+    };
+    const alt = l => `<a href="${esc(l.mail)}">your email app</a> or <a href="${esc(l.gmail)}" target="_blank" rel="noopener">Gmail</a>`;
     form.addEventListener("submit", async e => {
       e.preventDefault();
       if (form._honey.value) return;
-      const btn = form.querySelector("button[type=submit]"), status = $("#formStatus");
       const data = { name: form.name.value.trim(), email: form.email.value.trim(), message: form.message.value.trim() };
-      if (!data.name || !/^\S+@\S+\.\S+$/.test(data.email) || data.message.length < 5) { status.textContent = "Please fill in your name, a valid email and a short message."; status.className = "form-status err"; return; }
-      btn.disabled = true; btn.textContent = "Sending…"; status.textContent = ""; status.className = "form-status";
+      if (!data.name || !/^\S+@\S+\.\S+$/.test(data.email) || data.message.length < 5) return say("Please fill in your name, a valid email and a short message.", "err");
+      const l = links(data);
+      if (!I.web3formsKey) {
+        location.href = l.mail;
+        return say(`Your message is ready to send in ${alt(l)}.`, "ok");
+      }
+      btn.disabled = true; btn.textContent = "Sending…"; say("", "");
       try {
-        const r = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(I.contactFormEmail)}`, {
+        const r = await fetch("https://api.web3forms.com/submit", {
           method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ ...data, _subject: `Portfolio message from ${data.name}`, _template: "table", _captcha: "false", _replyto: data.email })
+          body: JSON.stringify({ access_key: I.web3formsKey, ...data, subject: `Portfolio message from ${data.name}`, from_name: "Portfolio website" })
         });
         const j = await r.json().catch(() => ({}));
-        if (!r.ok || j.success === "false" || j.success === false) throw new Error(j.message || r.status);
-        form.reset(); status.textContent = "Thanks! Your message was sent — I'll reply soon."; status.className = "form-status ok"; PF.toast("Message sent ✓");
+        if (!r.ok || !j.success) throw new Error(j.message || j.body?.message || j.error || `error ${r.status}`);
+        form.reset(); say("Thanks! Your message was sent — I'll reply soon.", "ok"); PF.toast("Message sent ✓");
       } catch (err) {
         const why = String(err && err.message || err || "");
-        console.warn("Contact form:", why);
-        const mail = `<a href="mailto:${esc(P.email)}?subject=${encodeURIComponent("Portfolio message from " + data.name)}&body=${encodeURIComponent(data.message)}">send it by email</a>`;
-        status.innerHTML = /activat/i.test(why)
-          ? `This form is waiting for its one-time activation, so the message wasn't delivered yet. Please ${mail} for now.`
-          : `Couldn't send right now. Please ${mail} instead.<br><small>Reason: ${esc(/failed to fetch|networkerror|load failed/i.test(why) ? "the mail service could not be reached (network or ad blocker)" : why)}</small>`;
-        status.className = "form-status err";
+        say(`Couldn't send right now. Please use ${alt(l)} instead.<br><small>Reason: ${esc(/failed to fetch|networkerror|load failed/i.test(why) ? "the mail service could not be reached" : why)}</small>`, "err");
       } finally { btn.disabled = false; btn.textContent = "Send message"; }
     });
   }
