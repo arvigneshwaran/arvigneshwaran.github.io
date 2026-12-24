@@ -96,7 +96,7 @@
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.summary)}</p>
         <div class="tags-dark">${tags(p.stack)}</div>
-        <button class="btn btn-light btn-sm" data-open="${esc(p.id)}">View Project →</button>
+        <div class="card-btns"><button class="btn btn-light btn-sm" data-open="${esc(p.id)}">View Project →</button>${p.github ? `<a class="btn btn-outline btn-sm" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub</a>` : ""}${p.demo ? `<a class="btn btn-outline btn-sm" href="${esc(p.demo)}" target="_blank" rel="noopener">Live Demo</a>` : ""}</div>
       </div>
     </article>`).join("");
   }
@@ -155,8 +155,8 @@
   const modal = $("#modal"); let lastFocus = null;
   const openModal = id => {
     const p = D.projects.find(x => x.id === id); if (!p) return;
-    const info = [p.org && `<span><b>Organization:</b> ${esc(p.org)}</span>`, p.duration && `<span><b>Duration:</b> ${esc(p.duration)}</span>`, p.brand && `<span><b>Brand:</b> ${esc(p.brand)}</span>`].filter(Boolean).join("");
-    const btns = [p.github && `<a class="btn btn-light btn-sm" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub</a>`, p.demo && `<a class="btn btn-ghost btn-sm" href="${esc(p.demo)}" target="_blank" rel="noopener">Live Demo</a>`].filter(Boolean).join("");
+    const info = [p.team && `<span><b>Team:</b> ${esc(p.team)}</span>`, p.org && `<span><b>Organization:</b> ${esc(p.org)}</span>`, p.duration && `<span><b>Duration:</b> ${esc(p.duration)}</span>`, p.brand && `<span><b>Brand:</b> ${esc(p.brand)}</span>`].filter(Boolean).join("");
+    const btns = [p.github && `<a class="btn btn-light btn-sm" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub</a>`, p.demo && `<a class="btn btn-outline btn-sm" href="${esc(p.demo)}" target="_blank" rel="noopener">Live Demo</a>`].filter(Boolean).join("");
     $("#modalBody").innerHTML = `${cover(p)}
       <div class="m-body">
         <div class="meta"><span class="cat">${esc(p.category)}</span><span class="${statusCls(p.status)}">${esc(p.status)}</span></div>

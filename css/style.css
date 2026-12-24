@@ -413,3 +413,5 @@ main{overflow-x:clip}html{overflow-x:clip}
   .gh-grid{grid-template-columns:1fr}.foot-in{flex-direction:column;align-items:flex-start}
 }
 .contact-side .contact-actions .btn{flex:none!important}
+
+.card-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
