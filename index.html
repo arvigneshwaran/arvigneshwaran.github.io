@@ -15,7 +15,7 @@
 <header class="nav" id="top">
   <a class="logo" href="#top" data-bind="shortName"></a>
   <nav class="nav-links" id="navLinks" aria-label="Main">
-    <a href="#top">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    <a href="#top">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#terminal">Terminal</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
   </nav>
   <div class="nav-right">
     <button class="theme-btn" id="themeBtn" aria-label="Switch to dark mode">
@@ -31,6 +31,7 @@
   <section class="hero" id="hero">
     <div class="grid-bg" aria-hidden="true"></div>
     <div class="hero-blob" id="heroBlob" aria-hidden="true"></div>
+    <div class="scene3d" id="scene3d" aria-hidden="true"></div>
     <div class="hero-text">
       <div class="badge reveal"><span class="dot"></span><span data-bind="badge"></span></div>
       <h1 class="reveal" id="heroTitle"></h1>
@@ -50,7 +51,7 @@
   <section class="section" id="about">
     <div class="container about">
       <div>
-        <p class="eyebrow">About</p>
+        <p class="eyebrow"><span class="num">01</span> About</p>
         <h2 class="h2 reveal from-left">A security mindset,<br><em>engineer's hands.</em></h2>
       </div>
       <div class="reveal from-right">
@@ -63,15 +64,33 @@
 
   <section class="section section-alt" id="skills">
     <div class="container">
-      <p class="eyebrow">Skills</p>
+      <p class="eyebrow"><span class="num">02</span> Skills</p>
       <h2 class="h2 reveal">Tools I work with</h2>
       <div class="skills-grid" id="skillsGrid"></div>
     </div>
   </section>
 
+  <section class="section section-alt" id="terminal">
+    <div class="container term-layout">
+      <div>
+        <p class="eyebrow"><span class="num">03</span> Terminal</p>
+        <h2 class="h2 reveal">Explore me <em>the hacker way.</em></h2>
+        <p class="lead">An interactive shell — type a command, or tap one below. Try <code>nmap</code>.</p>
+        <div class="t-chips">
+          <button class="t-chip" data-cmd="whoami">whoami</button><button class="t-chip" data-cmd="skills">skills</button><button class="t-chip" data-cmd="projects">projects</button><button class="t-chip" data-cmd="certs">certs</button><button class="t-chip" data-cmd="contact">contact</button><button class="t-chip" data-cmd="nmap">nmap</button><button class="t-chip" data-cmd="clear">clear</button>
+        </div>
+      </div>
+      <div class="terminal reveal card3d" id="terminalBox">
+        <div class="t-bar"><span></span><span></span><span></span><b>visitor@vignesh: ~</b></div>
+        <div class="t-out" id="termOut" aria-live="polite"></div>
+        <label class="t-in"><span class="t-prompt">visitor@vignesh:~$</span><input id="termIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></label>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-dark" id="projects">
     <div class="container">
-      <p class="eyebrow eyebrow-light">Work</p>
+      <p class="eyebrow eyebrow-light"><span class="num">04</span> Work</p>
       <h2 class="h2 h2-light reveal" data-bind="projectsTitle"></h2>
       <p class="section-intro reveal" data-bind="projectsText"></p>
       <div class="projects-grid" id="projectsGrid"></div>
@@ -79,13 +98,17 @@
         <h3 class="more-title">More projects</h3>
         <div class="more-grid" id="moreProjects"></div>
       </div>
+      <div class="gh-wrap" id="ghWrap" hidden>
+        <h3 class="more-title">From GitHub <span class="live-dot">live</span></h3>
+        <div class="gh-grid" id="ghRepos"></div>
+      </div>
     </div>
   </section>
 
   <section class="section" id="experience">
     <div class="container two-col">
       <div>
-        <p class="eyebrow">Experience</p>
+        <p class="eyebrow"><span class="num">05</span> Experience</p>
         <h2 class="h2 reveal">Where I've <em>practised</em></h2>
         <div id="experienceList"></div>
       </div>
@@ -99,15 +122,35 @@
 
   <section class="section section-alt" id="contact">
     <div class="container contact reveal">
-      <p class="eyebrow">Contact</p>
+      <p class="eyebrow"><span class="num">06</span> Contact</p>
       <h2 class="h2">Let's build something <em>secure.</em></h2>
       <p class="lead center">Open to internships and roles in cybersecurity, penetration testing and security engineering.</p>
-      <div class="contact-actions" id="contactLinks"></div>
+      <div class="contact-grid">
+        <div class="form-card">
+          <form id="contactForm" novalidate>
+            <div class="f-row"><label>Name<input name="name" type="text" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+            <label>Message<textarea name="message" rows="5" required placeholder="Hi Vignesh, I'd like to talk about…"></textarea></label>
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honey" aria-hidden="true">
+            <button class="btn btn-dark" type="submit">Send message</button>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
+        </div>
+        <div class="contact-side">
+          <p class="side-label">Or reach me directly</p>
+          <div class="contact-actions" id="contactLinks"></div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="footer"><span id="footerText"></span></footer>
+<footer class="footer">
+  <div class="foot-in">
+    <div><b class="foot-name">Vignesh<span>.</span></b><span id="footerText"></span></div>
+    <nav class="foot-links" aria-label="Footer"><a href="#about">About</a><a href="#terminal">Terminal</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    <div class="foot-right"><span id="visitors" class="visitors" hidden></span><a href="#top" class="to-top" aria-label="Back to top">↑</a></div>
+  </div>
+</footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
   <div class="modal-backdrop" data-close></div>
@@ -119,5 +162,8 @@
 
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
+<script src="js/features.js"></script>
+<script src="js/three.min.js" defer></script>
+<script src="js/scene3d.js" defer></script>
 </body>
 </html>

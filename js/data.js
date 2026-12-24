@@ -135,5 +135,24 @@ window.PORTFOLIO = {
     { title: "Internet of Things", issuer: "SRMIST", date: "", image: "", pdf: "" },
     { title: "Python for Data Science", issuer: "SRMIST", date: "", image: "", pdf: "" }
   ],
-  activities: ["Class Representative", "Technical Event Participation", "NCC"]
+  activities: ["Class Representative", "Technical Event Participation", "NCC"],
+
+  /* ============ LIVE FEATURES (leave "" to switch one off) ============ */
+  integrations: {
+    // Contact form: messages arrive in this inbox (FormSubmit, free).
+    // The FIRST message sends you an "Activate" email — click it once.
+    contactFormEmail: "a.r.vigneshwaran359@gmail.com",
+
+    // GitHub: public repos with this topic appear under "From GitHub".
+    githubUser: "arvigneshwaran",
+    githubTopic: "portfolio",
+
+    // Google Sheets: File → Share → Publish to web → pick the tab → CSV → paste the link.
+    // When set, the sheet replaces the projects / certifications above.
+    sheetProjectsCsv: "",
+    sheetCertificationsCsv: "",
+
+    // Visitor counter: your GoatCounter code, e.g. "vignesh" for vignesh.goatcounter.com
+    goatcounter: ""
+  }
 };

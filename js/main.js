@@ -86,6 +86,7 @@
   $("#interests").innerHTML = D.about.interests.map(t => `<span class="pill">${esc(t)}</span>`).join("");
   $("#skillsGrid").innerHTML = D.skills.map(g => `<div class="skill-card reveal card3d"><h3>${esc(g.group)}</h3><div class="tags">${g.items.map(i => `<span class="tag">${esc(i)}</span>`).join("")}</div></div>`).join("");
 
+  function renderProjects() {
   const sorted = [...D.projects].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
   $("#projectsGrid").innerHTML = sorted.map(p => `
     <article class="project reveal card3d${p.featured ? " featured" : ""}">
@@ -98,14 +99,19 @@
         <button class="btn btn-light btn-sm" data-open="${esc(p.id)}">View Project →</button>
       </div>
     </article>`).join("");
+  }
+  renderProjects();
 
   if (D.moreProjects?.length) {
     $("#moreProjects").innerHTML = D.moreProjects.map(m => `<div class="more-item reveal card3d"><b>${esc(m.title)}</b><span>${esc(m.text)}${m.stack?.length ? " · " + m.stack.map(esc).join(", ") : ""}</span></div>`).join("");
   } else $("#moreWrap").remove();
 
   $("#experienceList").innerHTML = D.experience.map(x => `<div class="exp reveal from-left"><div class="exp-head"><b>${esc(x.role)}</b><span>${esc(x.period)}</span></div><div class="org">${esc(x.org)}</div><ul>${x.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("");
+  function renderCerts() {
   $("#certs").innerHTML = D.certifications.map((c, i) => typeof c === "string" ? `<li>${esc(c)}</li>` :
     `<li class="cert"><div><b>${esc(c.title)}</b><span>${esc([c.issuer, c.date].filter(Boolean).join(" · "))}</span></div>${c.image || c.pdf ? `<button class="cert-btn" data-cert="${i}" aria-label="View certificate: ${esc(c.title)}">View</button>` : ""}</li>`).join("");
+  }
+  renderCerts();
   $("#activities").innerHTML = D.activities.map(a => `<span class="pill">${esc(a)}</span>`).join("");
 
   const links = [];
@@ -205,6 +211,13 @@
 
   /* ---------- reveal on scroll + active nav ---------- */
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12 });
+  window.PF = {
+    D, esc, cover, tags, statusCls,
+    rerender() { renderProjects(); renderCerts(); document.querySelectorAll("#projectsGrid .reveal, #certs .reveal").forEach(el => io.observe(el)); },
+    observe: el => io.observe(el),
+    toast: m => showToast(m),
+    download: (u, n) => downloadFile(u, n)
+  };
   document.querySelectorAll(".reveal, .eyebrow").forEach(el => {
     const sibs = [...el.parentElement.children].filter(c => c.classList.contains("reveal"));
     const idx = Math.max(0, sibs.indexOf(el));
@@ -220,7 +233,7 @@
   const navIO = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) navLinks.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
-  ["hero", "about", "skills", "projects", "experience", "contact"].forEach(id => { const s = document.getElementById(id); if (s) navIO.observe(s); });
+  ["hero", "about", "skills", "terminal", "projects", "experience", "contact"].forEach(id => { const s = document.getElementById(id); if (s) navIO.observe(s); });
 
   /* ---------- 3D tilt (mouse) ---------- */
   const hero = $("#hero"), wrap = $("#charWrap"), blob = $("#heroBlob"), chips = [...document.querySelectorAll(".chip")];
