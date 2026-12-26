@@ -279,8 +279,8 @@
   requestAnimationFrame(() => document.body.classList.add("loaded"));
 
   // rotating role text under the badge
-  const roles = ["Security Analyst", "VAPT Enthusiast", "AI Security Builder", "Software Engineer"];
-  const typer = document.createElement("div"); typer.className = "typer reveal"; typer.innerHTML = `<span class="typer-pre">I work as a</span> <span class="typer-txt"></span><span class="caret"></span>`;
+  const roles = ["Security Analyst", "VAPT Engineer", "AI Security Engineer", "Software Engineer"];
+  const typer = document.createElement("div"); typer.className = "typer reveal"; typer.innerHTML = `<span class="typer-pre">Aspiring</span> <span class="typer-txt"></span><span class="caret"></span>`;
   $("#heroTitle").after(typer);
   const tt2 = typer.querySelector(".typer-txt");
   if (reduce) tt2.textContent = roles[0]; else {

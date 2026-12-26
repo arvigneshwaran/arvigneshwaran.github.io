@@ -100,7 +100,7 @@ window.PORTFOLIO = {
       category: "Web & Android Apps · Privacy by Design",
       status: "Live",
       summary: "Three free apps with no ads and no login: Habit Planner, Money and PDF Tools. They work offline and keep all data on the user's device.",
-      description: "Looper Zone is my set of small everyday apps. Habit Planner covers habits, tasks and a study timer. Money tracks spending against a monthly budget. PDF Tools turns photos into PDFs and joins, splits, shrinks and password-protects files. Each app runs in the browser, can be installed on a computer or iPhone, and has an Android version. What people type or open stays on their own device.",
+      description: "Looper Zone is my set of small everyday apps. Habit Planner covers habits, tasks and a study timer. Money tracks spending against a monthly budget. PDF Tools turns photos into PDFs and joins, splits, shrinks and password-protects files. Each app runs in the browser, can be installed on a computer or iPhone, and has an Android version. What people type or open stays on their own device. I build the apps with the help of AI tools, and more useful everyday apps are planned.",
       featuresLabel: "Key Features",
       features: ["Three live apps with their own website", "Works offline, installable from the browser", "Data stays on the device, no account needed", "Android versions do not request internet access", "Backup and restore in Habit Planner and Money", "Android builds automated with GitHub Actions"],
       stackLabel: "Tech Stack",
