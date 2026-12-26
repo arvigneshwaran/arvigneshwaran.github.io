@@ -79,7 +79,7 @@ window.PORTFOLIO = {
       org: "We Touch Technologies, Madurai",
       duration: "June 2026 – July 2026",
       summary: "A controlled web application security assessment with OWASP ZAP and OWASP Juice Shop in a Docker lab.",
-      description: "Conducted a controlled web application security assessment using OWASP ZAP and OWASP Juice Shop in a Docker-based laboratory environment. Performed vulnerability scanning, analyzed security risks, and documented findings and recommended mitigations.",
+      description: "Conducted a controlled web application security assessment using OWASP ZAP and OWASP Juice Shop in a Docker-based laboratory environment. The scan covered 165 URLs with 4,061 requests and raised six types of alert: two medium, one low and three informational. The report explains each finding, the fix and the limits of the scan.",
       featuresLabel: "Key Features",
       features: ["Automated vulnerability scanning", "Passive and active security testing", "Web application security analysis", "Vulnerability identification", "Risk assessment and reporting", "Security remediation recommendations"],
       stackLabel: "Tech Stack",
@@ -90,6 +90,7 @@ window.PORTFOLIO = {
         { src: "assets/img/zap-active-scan.webp", caption: "Active scan in OWASP ZAP" },
         { src: "assets/img/juice-shop-home.webp", caption: "OWASP Juice Shop running locally in Docker" }
       ],
+      report: "assets/VAPT_Report_Juice_Shop.pdf",
       github: "",
       demo: ""
     },
