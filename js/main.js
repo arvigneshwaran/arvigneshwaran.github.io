@@ -167,7 +167,7 @@
         <ul>${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
         <h4>${esc(p.stackLabel || "Tech Stack")}</h4>
         <div class="tags-dark">${tags(p.stack)}</div>
-        ${p.gallery?.length ? `<h4>Screenshots</h4><div class="gallery">${p.gallery.map(g => `<figure><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>` : ""}
+        ${p.gallery?.length ? `<h4>Screenshots</h4><div class="gallery${p.phoneShots ? " phones" : ""}">${p.gallery.map(g => `<figure><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>` : ""}
         ${btns ? `<div class="m-links">${btns}</div>` : ""}
       </div>`;
     lastFocus = document.activeElement; modal.hidden = false; document.body.style.overflow = "hidden";

@@ -94,22 +94,27 @@ window.PORTFOLIO = {
       demo: ""
     },
     {
-      id: "habit-planner",
-      title: "Habit Planner",
-      fullTitle: "Habit Planner — Looper Zone",
-      category: "Mobile App Development · Productivity",
-      status: "Working Prototype",
-      brand: "Looper Zone",
-      summary: "A Flutter productivity app to organize daily habits, schedule activities and track progress.",
-      description: "Developed a Flutter-based productivity application designed to help users organize daily habits, schedule activities, track task completion, and monitor personal progress through a clean mobile interface.",
+      id: "looper-zone",
+      title: "Looper Zone",
+      fullTitle: "Looper Zone – Free, Private Apps for Android and the Web",
+      category: "Web & Android Apps · Privacy by Design",
+      status: "Live",
+      summary: "Three free apps with no ads and no login: Habit Planner, Money and PDF Tools. They work offline and keep all data on the user's device.",
+      description: "Looper Zone is my set of small everyday apps. Habit Planner covers habits, tasks and a study timer. Money tracks spending against a monthly budget. PDF Tools turns photos into PDFs and joins, splits, shrinks and password-protects files. Each app runs in the browser, can be installed on a computer or iPhone, and has an Android version. What people type or open stays on their own device.",
       featuresLabel: "Key Features",
-      features: ["Daily habit management", "Date and time-based scheduling", "Task completion tracking", "Progress visualization", "Habit creation and management", "User-friendly mobile dashboard"],
+      features: ["Three live apps with their own website", "Works offline, installable from the browser", "Data stays on the device, no account needed", "Android versions do not request internet access", "Backup and restore in Habit Planner and Money", "Android builds automated with GitHub Actions"],
       stackLabel: "Tech Stack",
-      stack: ["Flutter", "Dart", "Android"],
-      cover: { kind: "illustration", art: "phones" },
-      gallery: [],
-      github: "",
-      demo: ""
+      stack: ["JavaScript", "HTML", "CSS", "PWA", "Java (Android)", "GitHub Actions"],
+      cover: { kind: "screenshot", src: "assets/img/looper-zone-cover.webp", alt: "Looper Zone apps on three phones: Habit Planner, Money and PDF Tools" },
+      phoneShots: true,
+      gallery: [
+        { src: "assets/img/looper-habits.webp", caption: "Habit Planner: daily habits" },
+        { src: "assets/img/looper-progress.webp", caption: "Habit Planner: monthly progress" },
+        { src: "assets/img/looper-money.webp", caption: "Money: budget for the month" },
+        { src: "assets/img/looper-pdf-tools.webp", caption: "PDF Tools: all tools" }
+      ],
+      github: "https://github.com/Looper-Zone",
+      demo: "https://looper-zone.github.io/"
     }
   ],
 
